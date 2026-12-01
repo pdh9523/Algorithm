@@ -4,34 +4,35 @@ from heapq import heappop, heappush
 
 def solve():
     N,M = map(int,input().split())
-    graph = [[] for _ in range(N*M)]
 
-    for i in range(N):
-        cost = [*map(int,input().split())]
-        for j in range(M-1):
-            now = i*M+j
-            graph[now].append((cost[j], now+1))
-            graph[now+1].append((cost[j], now))
-
-    for i in range(N-1):
-        cost = [*map(int,input().split())]
-        for j in range(M):
-            now = i*M+j
-            graph[now].append((cost[j], now+M))
-            graph[now+M].append((cost[j], now))
+    H = [[*map(int,input().split())] for _ in range(N)]
+    V = [[*map(int,input().split())] for _ in range(N-1)]
 
     hq = [(0,0)]
-    ans = 0
     visit = [False] * (N*M)
+    ans = 0
+
     while hq:
         cost, now = heappop(hq)
-        
+
         if visit[now]: continue
+
         visit[now] = True
         ans += cost
 
-        for nxt in graph[now]:
-            heappush(hq, nxt)
+        r, c = divmod(now, M)
+
+        if c < M-1 and not visit[now+1]:
+            heappush(hq, (H[r][c], now+1))
+
+        if c > 0 and not visit[now-1]:
+            heappush(hq, (H[r][c-1], now-1))
+
+        if r < N-1 and not visit[now+M]:
+            heappush(hq, (V[r][c], now+M))
+
+        if r > 0 and not visit[now-M]:
+            heappush(hq, (V[r-1][c], now-M))
 
     return ans
 
