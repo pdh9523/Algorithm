@@ -2,9 +2,9 @@ import sys; input = sys.stdin.readline; sys.setrecursionlimit(10**6)
 
 
 def dfs(now):
+    global seq
     if visit[now]: return
-    visit[now] = True
-    seq.append(now)
+    visit[now] = (seq:=seq+1)
     for nxt in graph[now]:
         dfs(nxt)
 
@@ -19,12 +19,9 @@ for _ in range(M):
 for i in range(N):
     graph[i].sort()
 
-visit = [False] * (N+1)
-seq = []
+seq = 0
+visit = [0] * (N+1)
 dfs(R)
-ans = [0] * (N+1)
-for i, s in enumerate(seq, start=1):
-    ans[s] = i
 
 for i in range(1,N+1):
-    print(ans[i])
+    print(visit[i])
